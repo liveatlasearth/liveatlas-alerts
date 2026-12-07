@@ -1,4 +1,5 @@
 [
- { "id": "rattrapage:us6000ue3p,us6000uee5,us6000uee7,us6000uei4", "apres": "2026-12-07T06:30:00Z", "note": "M6+ manqués du 28 au 30/11/2026 (exécutions GitHub trop rares)" },
- { "id": "rattrapage:us6000ufsm,us6000ufvn", "apres": "2026-12-07T09:30:00Z", "note": "M6+ manqués des 4 et 5/12/2026" }
+ { "_lisez_moi": "Heures UTC. Publier aux heures des États-Unis (public visé) : 14 h à 23 h UTC = 9 h à 18 h à New York en hiver." },
+ { "id": "rattrapage:us6000ue3p,us6000uee5,us6000uee7,us6000uei4", "apres": "2026-12-07T15:00:00Z", "note": "M6+ manqués du 28 au 30/11/2026 (exécutions GitHub trop rares)" },
+ { "id": "rattrapage:us6000ufsm,us6000ufvn", "apres": "2026-12-07T19:00:00Z", "note": "M6+ manqués des 4 et 5/12/2026" }
 ]
