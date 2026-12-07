@@ -26,7 +26,9 @@ export function reseaux(q) {
 
 // etat: { <id>: { x: date, instagram: date, … } } ; jour: posts already made today per network
 export async function detecter(etat, maintenant = Date.now()) {
-  const flux = await json(FLUX), attente = S.attente_avant_post_minutes * 60e3, agePlus = 6 * 3600e3;
+  // Window: 6 h, but 24 h from M6 (reel threshold). Runs can be hours apart (GitHub schedules often skipped, Nov 28 – Dec 6, 2026:
+  // the M6.7 Kamchatka quake of Nov 28 was never posted and the M7.4 Aleutians reel was lost while waiting for ShakeMap and PAGER)
+  const flux = await json(FLUX), attente = S.attente_avant_post_minutes * 60e3, agePlus = (q) => (q.properties.mag >= S.reel.magnitude_min ? 24 : 6) * 3600e3;
   const aFaire = [];
   // One quake can change id: a regional network posts it first (aka…), then the USGS solution becomes preferred (us…) and lists both
   // in "ids". Before that merge, both can sit in the feed: same quake if within 30 s and 100 km (False Pass M4.8 / M5.0, Oct 29, 2026)
@@ -41,7 +43,7 @@ export async function detecter(etat, maintenant = Date.now()) {
   const pris = [], ordre = [...flux.features].sort((a, b) => (b.properties.net === "us") - (a.properties.net === "us"));
   for (const q of ordre) {
     const age = maintenant - q.properties.time;
-    if (age < attente || age > agePlus || provisoire(q, age)) continue;
+    if (age < attente || age > agePlus(q) || provisoire(q, age)) continue;
     if (pris.some((v) => pres(q, v))) continue;
     const deja = Object.assign(fait(q), ...flux.features.filter((v) => v !== q && pres(q, v)).map(fait)), manque = reseaux(q).filter((r) => !deja[r]);
     if (manque.length) { pris.push(q); aFaire.push({ id: q.id, mag: q.properties.mag, lieu: q.properties.place, temps: q.properties.time, reseaux: manque, pager: q.properties.alert }); }
