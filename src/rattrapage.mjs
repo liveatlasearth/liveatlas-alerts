@@ -38,9 +38,9 @@ export async function rattrapage(ids) {
     const debut = `${quand(e.time)}: ${e === fort ? "the strongest, " : ""}a magnitude ${e.mag.toFixed(1)}, ${lieuDit(e.place)}.`;
     const ride = /Ridge|Rise/.test(e.place) ? " Two plates pull apart there." : "";
     if (sm && sm.max >= 4) scenes.push({ type: "secousses", ou, secousses: `evenements/rattrapage-${e.id}/secousses.json`, sur: quand(e.time), mot: MOT[Math.min(10, sm.max)], mmi: Math.min(10, sm.max), villes: sm.villes,
-      R: Math.max(2200, Math.min(12000, 1300 / (sm.etendue * Math.PI / 180))), titre: "Estimated Shaking, USGS",
+      R: Math.max(1200, Math.min(6000, 900 / (sm.etendue * Math.PI / 180))), titre: "Estimated Shaking, USGS", // cadrage plus large (retour du 19/11/2026 : on doit voir où l'on est)
       texte: `${debut}${ride} The USGS estimates ${MOT[Math.min(10, sm.max)]} shaking at sea${e.felt === 0 ? ", but no one reported feeling it" : ""}.` });
-    else scenes.push({ type: "lieu", ou, sur: quand(e.time), R: 2200, texte: `${debut}${ride} ${ressenti}` });
+    else scenes.push({ type: "lieu", ou, sur: quand(e.time), R: 1200, texte: `${debut}${ride} ${ressenti}` });
   }
   const verts = ev.every((e) => e.alert === "green");
   scenes.push({ type: "fin", texte: `${verts ? "Little or no damage expected for all of them. " : ""}Follow every quake live, link in bio.` });
