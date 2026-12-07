@@ -108,6 +108,19 @@ if (!manuel || manuel.startsWith("rubrique")) try {
 
 // ---------- Catch-up reel of several earthquakes, by hand only (src/rattrapage.mjs) ----------
 if (manuel?.startsWith("rattrapage:")) resume.push(await rattrapage(manuel.slice(11).split(",")));
+// Scheduled catch-up reels (Dec 7, 2026): config/programme.json lists { "id": "rattrapage:<ids>", "apres": "<ISO time>" }. On a normal
+// run, the first one due and not done yet is built and published like any alert, one per run; 3 tries at most (etat._programme)
+if (!manuel) try {
+  const file = lire(join(RACINE, "config", "programme.json")), faits = (etat._programme ??= {});
+  const p = (Array.isArray(file) ? file : []).find((x) => /^rattrapage:[a-z0-9]{6,20}(,[a-z0-9]{6,20}){1,7}$/.test(x.id) && Date.parse(x.apres) <= maintenant && (faits[x.id] ?? 0) < 3 && faits[x.id] !== "fait");
+  if (p) {
+    faits[p.id] = (faits[p.id] ?? 0) + 1; ecrireJson(ETAT, etat);
+    console.log(`
+== Programmé : ${p.id}`);
+    resume.push(await rattrapage(p.id.slice(11).split(",")));
+    faits[p.id] = "fait";
+  }
+} catch (e) { console.log("Programme : échec, on réessaie au prochain passage :", e.message); }
 
 // ---------- Weekly reel "This Week in Earthquakes" (Wednesday 12:00 PM New York time) ----------
 // By hand: node src/principal.mjs hebdo:2026-10-28 (the Wednesday of the week to build). At most 3 tries per week (voice credits).
