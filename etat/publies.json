@@ -78,46 +78,12 @@
   "seismes-2026-12-26": "2026-12-27T00:54:46.459Z",
   "volcans-2026-12-27": "2026-12-27T15:15:39.443Z",
   "spot-390020": "2026-12-27T15:15:39.443Z",
-  "ce-jour-seismes-2026-12-27": "2026-12-27T18:20:54.054Z"
+  "ce-jour-seismes-2026-12-27": "2026-12-27T18:20:54.054Z",
+  "seismes-2026-12-27": "2026-12-28T00:37:01.518Z"
  },
  "_programme": {
   "rattrapage:us6000ue3p,us6000uee5,us6000uee7,us6000uei4": "fait",
   "rattrapage:us6000ufsm,us6000ufvn": "fait"
- },
- "us7000u5xh": {
-  "x": "2026-12-13T01:36:35.269Z brouillon"
- },
- "us7000u5za": {
-  "x": "2026-12-13T09:00:33.660Z brouillon"
- },
- "us7000u5zg": {
-  "x": "2026-12-13T09:26:29.564Z brouillon"
- },
- "us7000u5zs": {
-  "x": "2026-12-13T11:22:34.503Z brouillon"
- },
- "us7000u611": {
-  "x": "2026-12-13T17:22:25.718Z brouillon"
- },
- "us7000u616": {
-  "x": "2026-12-13T18:36:26.795Z brouillon"
- },
- "us7000u61d": {
-  "x": "2026-12-13T20:06:26.893Z brouillon",
-  "instagram": "2026-12-13T20:06:26.893Z brouillon",
-  "facebook": "2026-12-13T20:06:26.893Z brouillon"
- },
- "aka2026yqfglf": {
-  "x": "2026-12-13T20:10:35.473Z brouillon"
- },
- "us7000u61t": {
-  "x": "2026-12-13T21:34:35.737Z brouillon"
- },
- "us7000u61z": {
-  "x": "2026-12-13T22:30:38.685Z brouillon"
- },
- "us7000u61x": {
-  "x": "2026-12-13T23:34:30.179Z brouillon"
  },
  "us7000u62m": {
   "x": "2026-12-14T02:30:37.568Z brouillon"
