@@ -239,6 +239,10 @@
   "jma": 2,
   "geonet": 0
  },
+ "283120": {
+  "eruption": false,
+  "jma": 2
+ },
  "284080": {
   "eruption": false,
   "usgs": 0,
